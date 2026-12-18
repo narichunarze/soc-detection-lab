@@ -1,0 +1,25 @@
+title: Auto-Elevated fodhelper Spawning a Shell
+id: f755badf-7105-4cce-a691-fd830ea6f7a9
+status: experimental
+description: Detects fodhelper.exe or computerdefaults.exe starting a command interpreter, the visible result of an ms-settings UAC bypass.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    ParentImage|endswith:
+      - '\fodhelper.exe'
+      - '\computerdefaults.exe'
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+  condition: selection
+falsepositives:
+  - None known
+level: critical

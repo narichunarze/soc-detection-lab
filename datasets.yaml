@@ -1,0 +1,137 @@
+# Public attack datasets used to validate the detection rules.
+# Source: OTRF Security-Datasets (https://github.com/OTRF/Security-Datasets), recorded on a
+# Windows lab with Sysmon and Windows Security auditing. Each capture also contains the
+# normal background activity of the host, which is what the false-positive review uses.
+#
+# `expected` lists the ATT&CK techniques whose activity is visible in the capture. The Empire
+# agent was already running before most captures started, so its encoded PowerShell launcher
+# is only expected where it appears (the fodhelper UAC bypass relaunches it).
+
+base_url: https://raw.githubusercontent.com/OTRF/Security-Datasets/master/datasets/atomic/windows
+
+datasets:
+  - id: psh_lsass_memory_dump_comsvcs
+    path: credential_access/host/psh_lsass_memory_dump_comsvcs.zip
+    scenario: LSASS memory dump with rundll32 + comsvcs.dll MiniDump
+    expected: [T1003.001]
+
+  - id: cmd_sam_copy_esentutl
+    path: credential_access/host/cmd_sam_copy_esentutl.zip
+    scenario: Copy of the SAM hive from a shadow copy with esentutl
+    expected: [T1003.002]
+
+  - id: empire_shell_reg_dump_sam
+    path: credential_access/host/empire_shell_reg_dump_sam.zip
+    scenario: SAM hive export with reg save from an Empire agent
+    expected: [T1003.002]
+
+  - id: cmd_dumping_ntds_dit_file_ntdsutil
+    path: credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip
+    scenario: NTDS.dit extraction on a domain controller with ntdsutil IFM
+    expected: [T1003.003]
+
+  - id: cmd_mshta_vbscript_execute_psh
+    path: defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip
+    scenario: mshta running inline VBScript that launches PowerShell
+    expected: [T1218.005]
+
+  - id: cmd_bitsadmin_download_psh_script
+    path: defense_evasion/host/cmd_bitsadmin_download_psh_script.zip
+    scenario: File download with bitsadmin /transfer
+    expected: [T1197]
+
+  - id: cmd_netsh_fw_mod_open_ports
+    path: defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip
+    scenario: Inbound allow rule added to the Windows firewall with netsh
+    expected: [T1686.003]
+
+  - id: empire_schtasks_creation_standard_user
+    path: persistence/host/empire_schtasks_creation_standard_user.zip
+    scenario: Scheduled task that runs hidden PowerShell every day
+    expected: [T1053.005]
+
+  - id: empire_persistence_registry_modification_run_keys_elevated_user
+    path: persistence/host/empire_persistence_registry_modification_run_keys_elevated_user.zip
+    scenario: Run key persistence written by PowerShell
+    expected: [T1547.001]
+
+  - id: empire_uac_shellapi_fodhelper
+    path: privilege_escalation/host/empire_uac_shellapi_fodhelper.zip
+    scenario: UAC bypass through the ms-settings handler and fodhelper.exe
+    expected: [T1548.002, T1059.001]
+
+  - id: empire_shell_net_localgroup_administrators
+    path: discovery/host/empire_shell_net_localgroup_administrators.zip
+    scenario: Enumeration of the local Administrators group
+    expected: [T1069.001]
+
+  - id: empire_wmic_add_user_backdoor
+    path: defense_evasion/host/empire_wmic_add_user_backdoor.zip
+    scenario: Remote WMIC process creation that adds a local backdoor account
+    expected: [T1047, T1136.001]
+
+# ---------------------------------------------------------------------------
+# Hold-out set: never opened while the rules were written. Same techniques done
+# with other tools, plus techniques that have no rule yet (expected misses).
+# These numbers are the honest estimate of how the rules generalise.
+# ---------------------------------------------------------------------------
+holdout:
+  - id: cmd_lsass_memory_dumpert_syscalls
+    path: credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip
+    scenario: LSASS dump with Dumpert (direct system calls)
+    expected: [T1003.001]
+
+  - id: rdp_interactive_taskmanager_lsass_dump
+    path: credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip
+    scenario: LSASS dump from Task Manager over RDP
+    expected: [T1003.001]
+
+  - id: empire_mimikatz_logonpasswords
+    path: credential_access/host/empire_mimikatz_logonpasswords.zip
+    scenario: Mimikatz sekurlsa::logonpasswords from an Empire agent
+    expected: [T1003.001]
+
+  - id: empire_mimikatz_sam_access
+    path: credential_access/host/empire_mimikatz_sam_access.zip
+    scenario: Mimikatz lsadump::sam
+    expected: [T1003.002]
+
+  - id: cmd_dumping_ntds_dit_file_volume_shadow_copy
+    path: credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip
+    scenario: NTDS.dit copied from a volume shadow copy
+    expected: [T1003.003]
+
+  - id: psh_mshta_html_application_execution
+    path: defense_evasion/host/psh_mshta_html_application_execution.zip
+    scenario: mshta running a local HTA file
+    expected: [T1218.005]
+
+  - id: cmd_mshta_javascript_getobject_sct
+    path: defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip
+    scenario: mshta inline JavaScript loading a remote scriptlet
+    expected: [T1218.005]
+
+  - id: empire_persistence_registry_modification_run_keys_standard_user
+    path: persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip
+    scenario: Run key persistence in HKCU from an Empire agent
+    expected: [T1547.001]
+
+  - id: empire_schtasks_creation_execution_elevated_user
+    path: persistence/host/empire_schtasks_creation_execution_elevated_user.zip
+    scenario: Scheduled task created and run as an elevated user
+    expected: [T1053.005]
+
+  - id: empire_wmi_local_event_subscriptions_elevated_user
+    path: persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip
+    scenario: WMI event subscription persistence (no rule yet)
+    expected: [T1546.003]
+
+  - id: psh_cmstp_execution_bypassuac
+    path: defense_evasion/host/psh_cmstp_execution_bypassuac.zip
+    scenario: UAC bypass with cmstp.exe and an INF file (no rule yet)
+    expected: [T1218.003]
+
+  - id: cmd_userinitmprlogonscript_batch
+    path: persistence/host/cmd_userinitmprlogonscript_batch.zip
+    scenario: Logon script persistence through UserInitMprLogonScript (no rule yet)
+    expected: [T1037.001]

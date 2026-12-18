@@ -1,0 +1,30 @@
+title: Suspicious Process Access to LSASS
+id: b96b68a5-8608-4045-bb29-9aae21beb9a0
+status: experimental
+description: Detects a process opening LSASS with access rights typical of memory dumping tools (full access or VM read plus query information).
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1fffff'
+      - '0x1010'
+      - '0x1410'
+      - '0x143a'
+  filter_trusted:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\wininit.exe'
+      - '\csrss.exe'
+      - '\WmiPrvSE.exe'
+  condition: selection and not filter_trusted
+falsepositives:
+  - Antivirus, EDR and backup agents (add them to the filter after review)
+level: high

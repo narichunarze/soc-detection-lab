@@ -1,0 +1,121 @@
+{
+  "name": "SOC Detection Lab coverage",
+  "versions": {
+    "layer": "4.5",
+    "attack": "20"
+  },
+  "domain": "enterprise-attack",
+  "description": "Sigma rules validated against OTRF Security-Datasets (2026-12-18).",
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: LSASS Memory Dump via comsvcs.dll MiniDump; Suspicious Process Access to LSASS",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.002",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: SAM or SYSTEM Hive Export from the Command Line",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1003.003",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: NTDS.dit Extraction with ntdsutil",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1047",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Remote Process Creation with WMIC",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Scheduled Task Created (Security 4698); Scheduled Task Created to Run PowerShell or a Script Host",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Hidden PowerShell with an Encoded Command",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1069.001",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Local Administrators Group Enumeration with Net",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Local User Account Created with Net; User Account Created (Security 4720)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1197",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: File Download with Bitsadmin",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1218.005",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Mshta Executing Inline Script or Spawning a Shell",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Run Key Value Set by a Script Host or Shell",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1548.002",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Auto-Elevated fodhelper Spawning a Shell; UAC Bypass via ms-settings Handler (fodhelper / computerdefaults)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1686.003",
+      "score": 100,
+      "color": "#4caf50",
+      "comment": "Validated on attack data. Rules: Inbound Firewall Allow Rule Added with Netsh",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffc107",
+      "#4caf50"
+    ],
+    "minValue": 50,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Rule validated on attack data",
+      "color": "#4caf50"
+    },
+    {
+      "label": "Rule written, not validated",
+      "color": "#ffc107"
+    }
+  ],
+  "hideDisabled": false
+}

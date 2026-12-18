@@ -1,0 +1,25 @@
+title: Inbound Firewall Allow Rule Added with Netsh
+id: 6914cabc-03c1-4205-82c4-dc597dfea9b0
+status: experimental
+description: Detects netsh adding a Windows firewall rule that allows traffic, used to open ports for remote access or C2.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.defense-impairment
+  - attack.t1686.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    - Image|endswith: '\netsh.exe'
+    - CommandLine|contains: 'netsh'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'firewall'
+      - 'add'
+      - 'allow'
+  condition: all of selection_*
+falsepositives:
+  - Software installers and IT provisioning scripts
+level: medium

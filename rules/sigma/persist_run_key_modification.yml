@@ -1,0 +1,30 @@
+title: Run Key Value Set by a Script Host or Shell
+id: 24a04a36-ad22-41b3-9258-9edeb1f56904
+status: experimental
+description: Detects Run/RunOnce registry values written by PowerShell, cmd, reg or script hosts, which makes a program start at every logon.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection_key:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+  selection_writer:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\cmd.exe'
+      - '\reg.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  condition: all of selection_*
+falsepositives:
+  - Installer scripts that register an agent at logon
+level: high

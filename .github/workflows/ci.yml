@@ -1,0 +1,32 @@
+name: detection-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Unit tests (Sigma and Wazuh rules on synthetic events)
+        run: python -m pytest -q
+      - name: Cache attack datasets
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: datasets-${{ hashFiles('datasets.yaml') }}
+      - name: Download attack datasets
+        run: PYTHONPATH=src python -m soclab fetch
+      - name: Run every rule on the real captures (fail if a dev capture is missed)
+        run: PYTHONPATH=src python -m soclab run --min-detection 1.0
+      - name: Check the Wazuh rules offline
+        run: PYTHONPATH=src python -m soclab wazuh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detection-reports
+          path: reports/

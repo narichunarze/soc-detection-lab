@@ -1,0 +1,25 @@
+title: Local Administrators Group Enumeration with Net
+id: 0002c2cd-858d-44ce-a36a-13d7211e67d2
+status: experimental
+description: Detects net/net1 listing the local Administrators group. Common in attacker discovery, but also in IT work, so it is low severity and meant for correlation.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.discovery
+  - attack.t1069.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'localgroup'
+      - 'admin'
+  condition: all of selection_*
+falsepositives:
+  - Help desk and administrator troubleshooting
+level: low

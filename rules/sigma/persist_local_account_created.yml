@@ -1,0 +1,24 @@
+title: Local User Account Created with Net
+id: 81269636-d7a8-4e3e-bbb5-f29b7cf98c8c
+status: experimental
+description: Detects net user /add creating a local account from the command line.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains|all:
+      - ' user '
+      - '/add'
+  condition: selection
+falsepositives:
+  - Provisioning by IT (should come from a known admin account or tool)
+level: high

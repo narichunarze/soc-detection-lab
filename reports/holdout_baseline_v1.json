@@ -1,0 +1,74 @@
+{
+  "dev": {
+    "events": 36193,
+    "rules": 17,
+    "rules_validated": 17,
+    "datasets": 12,
+    "datasets_detected": 12,
+    "detection_rate": 1.0,
+    "techniques_expected": [
+      "T1003.001",
+      "T1003.002",
+      "T1003.003",
+      "T1047",
+      "T1053.005",
+      "T1059.001",
+      "T1069.001",
+      "T1136.001",
+      "T1197",
+      "T1218.005",
+      "T1547.001",
+      "T1548.002",
+      "T1686.003"
+    ],
+    "techniques_detected": [
+      "T1003.001",
+      "T1003.002",
+      "T1003.003",
+      "T1047",
+      "T1053.005",
+      "T1059.001",
+      "T1069.001",
+      "T1136.001",
+      "T1197",
+      "T1218.005",
+      "T1547.001",
+      "T1548.002",
+      "T1686.003"
+    ],
+    "technique_coverage": 1.0,
+    "alerts": 26,
+    "alerts_to_review": 0,
+    "alert_precision": 1.0
+  },
+  "holdout": {
+    "events": 224681,
+    "rules": 17,
+    "rules_validated": 4,
+    "datasets": 12,
+    "datasets_detected": 7,
+    "detection_rate": 0.583,
+    "techniques_expected": [
+      "T1003.001",
+      "T1003.002",
+      "T1003.003",
+      "T1037.001",
+      "T1053.005",
+      "T1218.003",
+      "T1218.005",
+      "T1546.003",
+      "T1547.001"
+    ],
+    "techniques_detected": [
+      "T1003.001",
+      "T1053.005",
+      "T1218.005",
+      "T1547.001"
+    ],
+    "technique_coverage": 0.444,
+    "alerts": 15,
+    "alerts_to_review": 5,
+    "alert_precision": 0.667
+  },
+  "rules": 17
+}

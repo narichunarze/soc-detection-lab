@@ -1,0 +1,19 @@
+title: User Account Created (Security 4720)
+id: e53681e0-01c4-4cac-9679-7ca3756d4999
+status: experimental
+description: Detects any account creation recorded in the Security log, whatever tool was used. Medium severity; confirm against the IT change record.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Accounts created by IT through the normal onboarding process
+level: medium

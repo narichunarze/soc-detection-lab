@@ -1,0 +1,19 @@
+title: UAC Bypass via ms-settings Handler (fodhelper / computerdefaults)
+id: da25f3f6-2069-45b4-b546-f3ac215d81d1
+status: experimental
+description: Detects writes to the user's ms-settings shell open command key, which auto-elevating binaries such as fodhelper.exe read and execute with high integrity.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.privilege-escalation
+  - attack.t1548.002
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  selection:
+    TargetObject|contains: '\ms-settings\shell\open\command'
+  condition: selection
+falsepositives:
+  - None known
+level: high

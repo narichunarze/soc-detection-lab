@@ -1,0 +1,30 @@
+title: Scheduled Task Created to Run PowerShell or a Script Host
+id: c18f92e9-3f51-4605-bf0e-37aebce3e01a
+status: experimental
+description: Detects schtasks /create whose action runs PowerShell, cmd or a script host, a common persistence pattern.
+author: Nari Chun Arze
+date: 2026-12-18
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_img:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  selection_action:
+    CommandLine|contains:
+      - 'powershell'
+      - 'pwsh'
+      - 'cmd /c'
+      - 'cmd.exe /c'
+      - 'wscript'
+      - 'cscript'
+      - 'mshta'
+  condition: all of selection_*
+falsepositives:
+  - Administrative maintenance tasks (review the task name and author)
+level: medium

@@ -1,0 +1,102 @@
+# Adversary emulation plan (purple team).
+# Each test comes from Atomic Red Team (https://github.com/redcanaryco/atomic-red-team)
+# and is run on an isolated Windows VM with Sysmon and the Wazuh agent.
+#
+# `prediction` is written BEFORE running the test, from reading the test command and
+# the rule logic. After the run, `soclab emulation` compares it with what Wazuh did.
+#   detect  - a lab rule should fire
+#   miss    - known gap: the test uses a variant the rules do not cover
+#   unsure  - depends on a default argument or the Windows build
+
+tests:
+  - technique: T1003.001
+    guid: 2536dee2-12fb-459a-8c37-971844fa73be
+    name: Dump LSASS.exe Memory using comsvcs.dll
+    wazuh_rules: [100100, 100101]
+    prediction: detect
+    elevated: true
+
+  - technique: T1003.002
+    guid: 5c2571d0-1572-416d-9676-812e64ca9f44
+    name: Registry dump of SAM, creds, and secrets
+    wazuh_rules: [100102]
+    prediction: detect
+    elevated: true
+
+  - technique: T1003.002
+    guid: a90c2f4d-6726-444e-99d2-a00cd7c20480
+    name: esentutl.exe SAM copy
+    wazuh_rules: [100102]
+    prediction: detect
+    elevated: true
+
+  - technique: T1218.005
+    guid: 906865c3-e05f-4acc-85c4-fbc185455095
+    name: Mshta executes VBScript to execute malicious command
+    wazuh_rules: [100104, 100105]
+    prediction: detect
+
+  - technique: T1197
+    guid: 3c73d728-75fb-4180-a12f-6712864d7421
+    name: Bitsadmin Download (cmd)
+    wazuh_rules: [100106]
+    prediction: detect
+
+  - technique: T1053.005
+    guid: 42f53695-ad4a-4546-abb6-7d837f644a71
+    name: Scheduled task Local
+    wazuh_rules: [100108, 60228]
+    prediction: unsure   # depends on the default task_command
+    notes: Rule 100108 needs a script host in /TR. 60228 (built-in) needs "Audit Other Object Access Events".
+
+  - technique: T1053.005
+    guid: af9fd58f-c4ac-4bf2-a9ba-224b71ff25fd
+    name: Powershell Cmdlet Scheduled Task
+    wazuh_rules: [100108, 60228]
+    prediction: miss     # no schtasks.exe: only the Security 4698 event can catch it
+    notes: Tests whether the Security-log rule covers what the command-line rule cannot.
+
+  - technique: T1547.001
+    guid: e55be3fd-3521-4610-9d1a-e210e42dcf05
+    name: Reg Key Run
+    wazuh_rules: [100109]
+    prediction: detect
+
+  - technique: T1548.002
+    guid: 58f641ea-12e3-499a-b684-44dee46bd182
+    name: Bypass UAC using Fodhelper
+    wazuh_rules: [100110, 100111, 100112]
+    prediction: detect
+
+  - technique: T1069.001
+    guid: 1f454dd6-e134-44df-bebb-67de70fb6cd8
+    name: Basic Permission Groups Discovery Windows (Local)
+    wazuh_rules: [100113]
+    prediction: detect
+
+  - technique: T1136.001
+    guid: 6657864e-0323-4206-9344-ac9cd7265a4f
+    name: Create a new user in a command prompt
+    wazuh_rules: [100114, 60109]
+    prediction: detect
+    elevated: true
+
+  - technique: T1686.003
+    guid: 0ef45922-1cd8-4211-8595-3cb3bd87f5d8
+    name: Enable Firewall Rule Group via COM Object (HNetCfg.FwPolicy2)
+    wazuh_rules: [100107]
+    prediction: miss     # COM object, no netsh: rule 100107 only sees netsh
+    elevated: true
+
+  - technique: T1047
+    guid: 9c8ef159-c666-472f-9874-90c8d60d136b
+    name: WMI Execute Remote Process
+    wazuh_rules: [100115]
+    prediction: unsure   # needs -InputArgs node=localhost; wmic.exe is not installed by default on Windows 11 24H2+
+    input_args: {node: localhost}
+
+  - technique: T1059.001
+    guid: 86a43bad-12e3-4e85-b97c-4d5cf25b95c3
+    name: ATHPowerShellCommandLineParameter -EncodedCommand parameter variations
+    wazuh_rules: [100116]
+    prediction: miss     # no hidden window in this test; rule 100116 needs both flags
