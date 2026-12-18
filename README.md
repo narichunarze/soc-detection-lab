@@ -63,6 +63,13 @@ python -m soclab sql                      # see the SQL each Sigma rule compiles
 
 Live lab with Wazuh, Sysmon and Atomic Red Team: [`wazuh/SETUP.md`](wazuh/SETUP.md).
 
+## Alert triage with a local LLM
+
+The alerts this lab produces (`reports/alerts.csv`) are the input of
+[csirt-triage-assistant](https://github.com/narichunarze/csirt-triage-assistant), which suggests a
+verdict (true positive, false positive, needs investigation) with a local model, resists
+instructions hidden in command lines, and is evaluated on these same labelled alerts.
+
 ## Limitations
 
 - The captures come from a small lab (OTRF/Mordor), so the background noise is lighter than in a
